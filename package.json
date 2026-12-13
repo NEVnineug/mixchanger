@@ -1,0 +1,13 @@
+{
+  "name": "mixchanger-redesign",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MIXCHANGER website redesign — static, fast, no runtime dependencies",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "serve": "node src/serve.mjs",
+    "dev": "node src/build.mjs && node src/serve.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
