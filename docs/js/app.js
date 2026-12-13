@@ -107,7 +107,7 @@ function initHeader() {
   };
   burger?.addEventListener('click', () => setOpen(true));
   $$('[data-mnav-close]', m).forEach((el) => el.addEventListener('click', () => setOpen(false)));
-  window.addEventListener('resize', debounce(() => { if (innerWidth > 1024 && m.classList.contains('is-open')) setOpen(false); }, 150));
+  window.addEventListener('resize', debounce(() => { if (innerWidth > 1320 && m.classList.contains('is-open')) setOpen(false); }, 150));
 }
 
 /* =========================================================

@@ -377,7 +377,7 @@ body.no-scroll { overflow: hidden; }
 .net-row { display: grid; grid-template-columns: minmax(0, 1.55fr) auto minmax(0, 1fr); align-items: center; gap: 12px; }
 .net-box { border-radius: 14px; border: 1px solid var(--line); padding: 12px 14px; background: var(--ivory); }
 .net-box small { display: block; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-.net-opts { display: flex; gap: 6px; flex-wrap: nowrap; }
+.net-opts { display: flex; gap: 6px; flex-wrap: wrap; }
 .net-opt { height: 32px; padding: 0 9px; flex: 1; border-radius: 9px; border: 1px solid var(--line-2); font-size: 13.5px; font-weight: 600; letter-spacing: .02em; transition: all .2s; background: var(--white); }
 .net-opt[aria-pressed="true"] { background: var(--choc-900); color: var(--sand-100); border-color: var(--choc-900); }
 .net-fixed { display: inline-flex; height: 32px; align-items: center; padding: 0 12px; border-radius: 9px; background: var(--sand-100); font-weight: 600; font-size: 13.5px; letter-spacing: .02em; }
@@ -577,7 +577,7 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-co
 .stat { padding: 20px; border-radius: var(--radius-sm); background: var(--choc-900); color: var(--sand-100); display: grid; gap: 8px; align-content: start; }
 .stat b { font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
 .stat span { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: rgba(247, 234, 208, .6); line-height: 1.45; }
-.check-box { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: clamp(24px, 3vw, 32px); border-radius: var(--radius-lg); background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow-sm); margin-top: clamp(32px, 4vw, 48px); }
+.check-box { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: clamp(24px, 3vw, 32px); border-radius: var(--radius-lg); background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow-sm); margin-top: clamp(32px, 4vw, 48px); }
 .check-box b { display: block; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 8px; }
 .check-box p { color: var(--text-2); max-width: 70ch; }
 .doc-end { display: grid; gap: 16px; }
@@ -714,9 +714,12 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-co
 .mcta .btn { width: 100%; box-shadow: 0 16px 40px -12px rgba(28, 17, 13, .6); }
 
 /* ---------- responsive ---------- */
-@media (max-width: 1360px) {
-  .header-actions .status-pill .st-text { display: none; }
-  .header-actions .status-pill { width: 36px; justify-content: center; padding: 0; }
+/* header status: compact dot; text stays available to screen readers and as a tooltip */
+.header-actions .status-pill { position: relative; width: 36px; justify-content: center; padding: 0; cursor: help; }
+.header-actions .status-pill .st-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 1320px) {
+  .nav, .header-actions .hide-md { display: none; }
+  .burger { display: grid; }
 }
 @media (max-width: 1180px) {
   .nav-link { padding: 0 9px; font-size: 14.5px; }
@@ -785,7 +788,7 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-co
   .rate-row .pair { align-items: flex-start; }
   .pair-names b { font-size: 14.5px; }
   .rates-top { padding: 14px 16px; }
-  .cards, .cards--3, .cards--2 { grid-template-columns: 1fr; }
+  .cards, .cards:not(.cards--3), .cards--3, .cards--2 { grid-template-columns: minmax(0, 1fr); }
   .news-grid { grid-template-columns: 1fr; }
   .news-card--feature { grid-template-columns: 1fr; gap: 16px; }
   .footer-top { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
@@ -801,7 +804,7 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-co
   .kv div { grid-template-columns: 1fr; gap: 2px; }
   .contact-grid, .related { grid-template-columns: 1fr; }
   .risk, .stats { grid-template-columns: 1fr 1fr; }
-  .check-box { grid-template-columns: 1fr; }
+  .check-box { grid-template-columns: minmax(0, 1fr); }
   .faq summary { font-size: 16.5px; padding: 18px 0; }
   .faq-a { padding-right: 0; }
   .mcta { display: block; }
