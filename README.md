@@ -14,7 +14,7 @@ npm run dev     # build + serve
 
 ## GitHub Pages
 
-Демо: https://nevnineug.github.io/mixchanger/
+Демо: https://nevnineug.github.io/mixchanger/docs/uk/ (корінь https://nevnineug.github.io/mixchanger/ перенаправляє туди ж)
 
 Зараз Pages публікує репозиторій із кореня гілки. Тому збірка кладе в корінь `index.html` (редирект на `docs/uk/`), копію `404.html` і `.nojekyll`. Якщо в налаштуваннях Pages вибрати джерело «/docs», сайт відкриватиметься напряму з `/mixchanger/uk/`, і кореневі файли стануть не потрібні.
 
