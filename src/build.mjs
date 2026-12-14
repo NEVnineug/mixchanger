@@ -740,12 +740,12 @@ page({
 {
   const f = path.join(OUT, '404.html');
   let h = fs.readFileSync(f, 'utf8');
-  const baseScript = `<script>(function(){var p=location.pathname,m=p.match(/^(.*?\\/docs\\/)/),b=m?m[1]:/\\.github\\.io$/.test(location.hostname)?'/'+p.split('/')[1]+'/docs/':'/';document.write('<base href="'+b+'">');})();</script>`;
-  h = h.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n${baseScript}`);
-  fs.writeFileSync(f, h);
-  // GitHub Pages publishes this repository from its root: mirror the 404 there and send "/" to the site.
+  // sub = path of the site inside a GitHub Pages project ('' when Pages serves docs/, 'docs/' when it serves the repo root)
+  const baseScript = (sub) => `<script>(function(){var p=location.pathname,m=p.match(/^(.*?\\/docs\\/)/),b=m?m[1]:/\\.github\\.io$/.test(location.hostname)?'/'+p.split('/')[1]+'/${sub}':'/';document.write('<base href="'+b+'">');})();</script>`;
+  fs.writeFileSync(f, h.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n${baseScript('')}`));
+  // When GitHub Pages publishes the repository root: mirror the 404 there and send "/" to the site.
   const REPO = path.resolve(OUT, '..');
-  fs.writeFileSync(path.join(REPO, '404.html'), h);
+  fs.writeFileSync(path.join(REPO, '404.html'), h.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n${baseScript('docs/')}`));
   fs.writeFileSync(path.join(REPO, 'index.html'), `<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>MIXCHANGER</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE.domain}/uk/"><meta http-equiv="refresh" content="0; url=docs/uk/"><script>location.replace('docs/uk/'+location.search+location.hash)</script></head><body><a href="docs/uk/">MIXCHANGER — перейти на сайт</a></body></html>\n`);
   fs.writeFileSync(path.join(REPO, '.nojekyll'), '');
 }
