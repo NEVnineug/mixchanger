@@ -735,12 +735,19 @@ page({
   <p class="lead">Можливо, посилання застаріло. Почніть з головної або оберіть напрям обміну.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn btn--primary" href="/uk/">На головну${icon('arrow')}</a><a class="btn btn--ghost" href="/uk/contacts/">Підтримка</a></div></div></section>`,
 });
-// root 404 should use absolute paths because it can be served from any depth
+// 404 can be served at any depth: resolve relative links against a <base> computed at runtime.
+// Site root is "/" on its own domain, or ".../docs/" when GitHub Pages serves the repository root.
 {
   const f = path.join(OUT, '404.html');
   let h = fs.readFileSync(f, 'utf8');
-  h = h.replace('data-root=""', 'data-root="/"').replace(/(href|src)="(?!https?:|\/|#|mailto:)/g, '$1="/');
+  const baseScript = `<script>(function(){var p=location.pathname,m=p.match(/^(.*?\\/docs\\/)/),b=m?m[1]:/\\.github\\.io$/.test(location.hostname)?'/'+p.split('/')[1]+'/docs/':'/';document.write('<base href="'+b+'">');})();</script>`;
+  h = h.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n${baseScript}`);
   fs.writeFileSync(f, h);
+  // GitHub Pages publishes this repository from its root: mirror the 404 there and send "/" to the site.
+  const REPO = path.resolve(OUT, '..');
+  fs.writeFileSync(path.join(REPO, '404.html'), h);
+  fs.writeFileSync(path.join(REPO, 'index.html'), `<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>MIXCHANGER</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE.domain}/uk/"><meta http-equiv="refresh" content="0; url=docs/uk/"><script>location.replace('docs/uk/'+location.search+location.hash)</script></head><body><a href="docs/uk/">MIXCHANGER — перейти на сайт</a></body></html>\n`);
+  fs.writeFileSync(path.join(REPO, '.nojekyll'), '');
 }
 
 write('index.html', `<!doctype html><html lang="uk"><head><meta charset="utf-8"><title>MIXCHANGER</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE.domain}/uk/"><meta http-equiv="refresh" content="0; url=uk/"><script>location.replace('uk/'+location.search+location.hash)</script></head><body><a href="uk/">MIXCHANGER — перейти на сайт</a></body></html>`);
